@@ -52,15 +52,17 @@ st.write("Enter your movie review to classify it as postive or negative")
 user_input=st.text_area('Movie Review')
 
 if st.button('classify'):
-    preprocess_input=preprocess_text(user_input)
-    
-    prediction=model.predict(preprocess_input)
-    
-    sentiment='postive' if prediction[0][0] >0.5 else 'Negative'
-    
-    st.write(f'Sentiment {sentiment}')
-    st.write(f'Predicted Score :{prediction[0][0]}')
+    if user_input!="":
+        preprocess_input=preprocess_text(user_input)
+        prediction=model.predict(preprocess_input)
+        sentiment='postive' if prediction[0][0] >0.5 else 'Negative'
+        
+        st.write(f'Sentiment {sentiment}')
+        st.write(f'Predicted Score :{prediction[0][0]}')
+    else:
+        st.write("Please enter the review?")
 else:
     st.write('Please enter a movie review')
     
     
+
